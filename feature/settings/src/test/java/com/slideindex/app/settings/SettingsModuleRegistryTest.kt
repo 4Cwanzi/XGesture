@@ -196,16 +196,20 @@ class SettingsModuleRegistryTest {
         // 852 = 851 + 1：悬浮窗材质「阴影显示开关」`overlay_shadow_enabled`（无匹配前缀，落 GENERAL）。
         // 864 = 852 + 12：「即圈即搜」动作的 MiCTS 设置项（全部无专用前缀，落 GENERAL）。
         // 865 = 864 + 1：搜索匹配特性 `search_match_feature`（`search_` 前缀，落 SEARCH）。
-        const val EXPECTED_TOTAL_KEYS = 865
+        // 876 = 865 + 1 + 10：
+        //   +1  取词面板「文本区优先扫码」`float_ball_pick_barcode_first`（FLOAT_BALL）；
+        //   +10 本次按实际值补计主分支原有未入快照的键（GENERAL +6、QUICK_LAUNCHER +2、FLOAT_BALL +2）。
+        // 877 = 876 + 1：主分支新增「开关动作显示状态提示」`show_toggle_state_toast`（GENERAL +1）。
+        const val EXPECTED_TOTAL_KEYS = 877
 
         val EXPECTED_COUNTS: Map<SettingsModule, Int> = mapOf(
             SettingsModule.EDGE_GESTURE to 86,
             SettingsModule.CORNER_WHEEL to 41,
             SettingsModule.QUICK_WHEEL to 2,
-            SettingsModule.FLOAT_BALL to 83,
+            SettingsModule.FLOAT_BALL to 86,
             SettingsModule.FLOATING_POINTER to 78,
             SettingsModule.FINGERTIP_RING to 13,
-            SettingsModule.QUICK_LAUNCHER to 111,
+            SettingsModule.QUICK_LAUNCHER to 113,
             SettingsModule.WIDGET_PANEL to 12,
             SettingsModule.MESSAGE to 81,
             SettingsModule.OTP to 24,
@@ -219,7 +223,7 @@ class SettingsModuleRegistryTest {
             SettingsModule.SHELL to 1,
             SettingsModule.ACTIVITY_SHORTCUTS to 3,
             SettingsModule.THEME_UI to 22,
-            SettingsModule.GENERAL to 73,
+            SettingsModule.GENERAL to 80,
         )
     }
 }
