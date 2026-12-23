@@ -200,7 +200,8 @@ class SettingsModuleRegistryTest {
         //   +1  取词面板「文本区优先扫码」`float_ball_pick_barcode_first`（FLOAT_BALL）；
         //   +10 本次按实际值补计主分支原有未入快照的键（GENERAL +6、QUICK_LAUNCHER +2、FLOAT_BALL +2）。
         // 877 = 876 + 1：主分支新增「开关动作显示状态提示」`show_toggle_state_toast`（GENERAL +1）。
-        const val EXPECTED_TOTAL_KEYS = 877
+        // 878 = 877 + 1：同步上游 main 后新增主题种子键 `theme_cmf_seed_argb`（THEME_UI +1）。
+        const val EXPECTED_TOTAL_KEYS = 878
 
         val EXPECTED_COUNTS: Map<SettingsModule, Int> = mapOf(
             SettingsModule.EDGE_GESTURE to 86,
@@ -222,7 +223,7 @@ class SettingsModuleRegistryTest {
             SettingsModule.FREEZER to 6,
             SettingsModule.SHELL to 1,
             SettingsModule.ACTIVITY_SHORTCUTS to 3,
-            SettingsModule.THEME_UI to 22,
+            SettingsModule.THEME_UI to 23,
             SettingsModule.GENERAL to 80,
         )
     }
